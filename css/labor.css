@@ -467,3 +467,134 @@ button:disabled { cursor: not-allowed; }
 .vergleich { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 16px; padding: 12px 16px; border-radius: var(--radius); background: rgba(34, 211, 238, 0.08); border: 2px solid var(--cyan); }
 .vergleich-zahlen { font-family: var(--schrift-titel); font-size: 26px; font-weight: 700; color: var(--cyan); }
 .vergleich-text { font-size: 18px; }
+
+/* ---------- Lektion 2 ---------- */
+.vorrat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 104px;
+  padding: 10px;
+  background: var(--flaeche);
+  border: 2px solid var(--linie);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+.vorrat:empty::before { content: 'Alle Aliens sind einsortiert.'; color: var(--text-gedimmt); align-self: center; padding-left: 8px; }
+.alien-karte {
+  border-radius: 10px;
+  background: var(--flaeche-hell);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: opacity 0.15s;
+}
+.alien-karte svg { display: block; pointer-events: none; }
+.alien-karte:hover { box-shadow: 0 0 0 2px var(--violett); }
+.alien-karte.zieht { opacity: 0.25; }
+.geist {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  cursor: grabbing;
+  box-shadow: 0 0 0 2px var(--violett), 0 10px 28px rgba(0, 0, 0, 0.5);
+  transform: scale(1.06);
+}
+.gruppen { display: flex; flex-wrap: wrap; gap: 12px; }
+.gruppen-leer { color: var(--text-gedimmt); margin: 4px 0; }
+.gruppe {
+  flex: 1 1 250px;
+  max-width: 380px;
+  background: var(--flaeche);
+  border: 2px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 8px 10px 10px;
+}
+.gruppenname {
+  width: 100%;
+  font: inherit;
+  font-size: 17px;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--linie);
+  border-radius: 8px;
+  padding: 4px 10px;
+  margin-bottom: 8px;
+}
+.gruppenname:focus { outline: none; border-color: var(--violett); }
+.gruppe-feld {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 92px;
+  padding: 5px;
+  border: 2px dashed var(--linie);
+  border-radius: 8px;
+  transition: border-color 0.12s, background 0.12s;
+}
+.gruppe-feld.ziel, .vorrat.ziel { border-color: var(--violett); background: rgba(167, 139, 250, 0.1); }
+.gruppen-leiste { display: flex; gap: 14px; align-items: center; margin-top: 14px; }
+
+.karte {
+  position: relative;
+  height: 400px;
+  background: radial-gradient(circle at 50% 50%, #16204A 0%, var(--flaeche) 75%);
+  border: 2px solid var(--linie);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.karte-linien-huelle, .karte-linien { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.karte-linien line { stroke-width: 2; stroke-opacity: 0.55; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; }
+.karte-alien {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  padding: 2px;
+  box-shadow: 0 0 0 3px var(--farbe, transparent);
+  background: rgba(11, 16, 32, 0.6);
+  transition: box-shadow 0.3s;
+}
+.karte-alien svg { display: block; }
+.zentrum {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 4px solid var(--farbe);
+  background: var(--bg);
+  color: var(--farbe);
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px var(--farbe);
+  transition: left 0.75s ease-in-out, top 0.75s ease-in-out;
+  z-index: 2;
+}
+.gruppen-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(11, 16, 32, 0.92);
+  border: 2px solid var(--farbe);
+  white-space: nowrap;
+  z-index: 3;
+}
+.label-ki { font-family: var(--schrift-titel); font-weight: 700; color: var(--farbe); font-size: 17px; }
+.label-du { font-size: 16px; color: var(--text); }
+.ki-fazit { margin-top: 14px; }
+.ki-fazit p { margin-bottom: 6px; }
+.vergleich-tabelle { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.vergleich-spalte { background: var(--flaeche-hell); border-radius: var(--radius); padding: 12px 16px; border-left: 4px solid var(--violett); }
+.vergleich-spalte h3 { font-size: 20px; margin-bottom: 4px; }
+.vergleich-spalte p { margin: 0; }
+.gruppe-feld .alien-karte svg { width: 64px; height: 64px; }
+.gruppe-feld { min-height: 80px; }
+.vorrat:empty { min-height: 56px; }

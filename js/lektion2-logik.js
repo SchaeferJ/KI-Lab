@@ -3,14 +3,15 @@
   'use strict';
 
   /* Planet B: drei offensichtliche Gruppen (Körperform + Beine). Farben: vier ähnliche Blau-/Türkistöne,
-     jede Gruppe hat jeden Ton genau einmal – die Farbe verrät die Gruppe nicht. x/y = feste Kartenpositionen. */
+     jede Gruppe hat jeden Ton genau einmal – die Farbe verrät die Gruppe nicht. x/y = feste Kartenpositionen,
+     je Gruppe eine waagerechte Zickzack-Reihe, damit sich die Aliens auf der breiten Karte nicht überdecken. */
   const FARBEN_B = ['#38BDF8', '#2DD4BF', '#7DD3FC', '#5EEAD4'];
   const ART = { A: { form: 'rund', beine: 2 }, B: { form: 'eckig', beine: 4 }, C: { form: 'lang', beine: 6 } };
   const roh = [
-    ['a1', 'A', 0, 0.16, 0.25], ['a2', 'B', 1, 0.70, 0.23], ['a3', 'C', 2, 0.45, 0.73],
-    ['a4', 'A', 1, 0.27, 0.24], ['a5', 'C', 0, 0.56, 0.73], ['a6', 'B', 3, 0.80, 0.23],
-    ['a7', 'A', 2, 0.18, 0.36], ['a8', 'B', 0, 0.71, 0.34], ['a9', 'C', 3, 0.45, 0.84],
-    ['a10', 'B', 2, 0.81, 0.33], ['a11', 'A', 3, 0.28, 0.34], ['a12', 'C', 1, 0.55, 0.84]
+    ['a1', 'A', 0, 0.145, 0.275], ['a2', 'B', 1, 0.675, 0.305], ['a3', 'C', 2, 0.425, 0.755],
+    ['a4', 'A', 1, 0.195, 0.325], ['a5', 'C', 0, 0.475, 0.805], ['a6', 'B', 3, 0.725, 0.255],
+    ['a7', 'A', 2, 0.245, 0.275], ['a8', 'B', 0, 0.775, 0.305], ['a9', 'C', 3, 0.525, 0.755],
+    ['a10', 'B', 2, 0.825, 0.255], ['a11', 'A', 3, 0.295, 0.325], ['a12', 'C', 1, 0.575, 0.805]
   ];
   const ALIENS = roh.map(([id, gruppe, farbe, x, y]) => ({ id, gruppe, ...ART[gruppe], farbe: FARBEN_B[farbe], x, y }));
 

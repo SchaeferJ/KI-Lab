@@ -43,4 +43,58 @@ async function spieleL1(page, { fehlerBei = [], beiSchritt } = {}) {
   await page.locator('#abschluss').waitFor();
 }
 
-module.exports = { LANG, starte, warteSchritt, spieleL1 };
+async function weiter(page) {
+  await page.locator('#weiter:not([disabled])').waitFor({ timeout: LANG });
+  await page.locator('#weiter').click();
+}
+
+/** Drag & Drop mit der Maus: drücken, in Schritten bewegen, loslassen. */
+async function ziehe(page, quelle, ziel) {
+  await quelle.scrollIntoViewIfNeeded();
+  await ziel.scrollIntoViewIfNeeded();
+  const a = await quelle.boundingBox(), b = await ziel.boundingBox();
+  if (!a || !b) throw new Error('ziehe: Quelle oder Ziel nicht sichtbar');
+  const ax = a.x + a.width / 2, ay = a.y + a.height / 2;
+  const trifft = (loc, x, y) => loc.evaluate((e, [px, py]) => e.contains(document.elementFromPoint(px, py)), [x, y]);
+  if (!(await trifft(quelle, ax, ay))) throw new Error('ziehe: Quelle ist verdeckt oder außerhalb des sichtbaren Bereichs');
+  if (!(await trifft(ziel, b.x + b.width / 2, b.y + b.height / 2))) throw new Error('ziehe: Ziel ist verdeckt oder außerhalb des sichtbaren Bereichs');
+  await page.mouse.move(ax, ay);
+  await page.mouse.down();
+  await page.mouse.move(ax + 12, ay + 12, { steps: 3 });
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
+  await page.mouse.up();
+}
+
+const NAMEN_L2 = ['Kugler', 'Kastler', 'Langbeiner'];
+
+/** Wahre Gruppen von Lektion 2 als Listen von ids: [A, B, C]. */
+async function gruppenL2(page) {
+  return page.evaluate(() => ['A', 'B', 'C'].map((g) => KILabor.l2.ALIENS.filter((a) => a.gruppe === g).map((a) => a.id)));
+}
+
+const feldL2 = (page, i) => page.locator('.gruppe').nth(i).locator('.gruppe-feld');
+
+/** Spielt Lektion 2 bis zum Abschluss (richtige Gruppen, Aufgaben richtig). */
+async function spieleL2(page) {
+  const N = 7;
+  await starte(page, 'l2');
+  await warteSchritt(page, 1, N);
+  await weiter(page);
+  await warteSchritt(page, 2, N);
+  const gruppen = await gruppenL2(page);
+  for (let i = 0; i < 3; i++) await page.locator('#neue-gruppe').click();
+  for (let i = 0; i < 3; i++) {
+    for (const id of gruppen[i]) await ziehe(page, page.locator(`[data-alien="${id}"]`), feldL2(page, i));
+    await page.locator('.gruppe').nth(i).locator('input.gruppenname').fill(NAMEN_L2[i]);
+  }
+  await page.locator('#pruefen').click();
+  await weiter(page);
+  for (let nr = 3; nr <= N; nr++) {
+    await warteSchritt(page, nr, N);
+    if (nr >= 5) await page.locator('[data-richtig="ja"]').click();
+    await weiter(page);
+  }
+  await page.locator('#abschluss').waitFor();
+}
+
+module.exports = { LANG, starte, warteSchritt, weiter, ziehe, gruppenL2, feldL2, NAMEN_L2, spieleL1, spieleL2 };
