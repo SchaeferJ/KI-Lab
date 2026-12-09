@@ -138,7 +138,7 @@ button:disabled { cursor: not-allowed; }
 .knoten-text { display: flex; flex-direction: column; }
 .knoten-titel { font-size: 18px; font-weight: 600; line-height: 1.25; }
 .knoten-info {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text-gedimmt);
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -665,7 +665,7 @@ button:disabled { cursor: not-allowed; }
 .ki3-links { display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--flaeche); border: 2px solid var(--linie); border-radius: var(--radius); padding: 10px; }
 .ki3-wahl { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 92px; }
 .ki3-geste { display: inline-flex; align-items: center; gap: 6px; font-family: var(--schrift-titel); }
-.ki3-modus { font-size: 15px; padding: 1px 10px; border-radius: 10px; }
+.ki3-modus { font-size: 16px; padding: 1px 10px; border-radius: 10px; }
 .ki3-modus.erkunden { background: rgba(244, 114, 182, 0.18); color: var(--pink); }
 .ki3-modus.nutzen { background: rgba(34, 211, 238, 0.15); color: var(--cyan); }
 .ki3-tafel h3 { font-size: 20px; margin-bottom: 8px; }
@@ -719,7 +719,7 @@ button:disabled { cursor: not-allowed; }
 .wr-meldung p { margin: 0; }
 .unbekannt, .wr-leer { color: #FCD34D; border-left: 4px solid #FCD34D; padding: 4px 10px; background: rgba(252, 211, 77, 0.08); border-radius: 6px; }
 .wr-ausgabe { flex: 1 1 300px; min-width: 260px; max-width: 640px; }
-.wr-legende { margin: 0 0 6px; font-size: 14px; color: var(--text-leise); }
+.wr-legende { margin: 0 0 6px; font-size: 16px; color: var(--text-leise); }
 .wr-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(150px, max-content) 1fr; align-items: center; gap: 5px 12px; }
 .wr-zeile { display: contents; }
 .wr-liste .ergebnis { font-family: var(--schrift-text); font-size: 17px; font-weight: 500; color: var(--text); }
@@ -730,5 +730,5 @@ button:disabled { cursor: not-allowed; }
 .gegenprobe { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .fazit-detail { margin: 10px 0 0; }
 .gegenprobe-spalte h3 { margin: 0 0 2px; color: var(--violett); }
-.spielfeld-hinweis { display: inline-block; margin: 0 0 10px; padding: 3px 12px; border: 1.5px solid #FCD34D; border-radius: 999px; color: #FCD34D; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+.spielfeld-hinweis { display: inline-block; margin: 0 0 10px; padding: 3px 12px; border: 1.5px solid #FCD34D; border-radius: 999px; color: #FCD34D; font-size: 16px; letter-spacing: 0.5px; text-transform: uppercase; }
 .tipp { margin: 0 0 4px; }

@@ -24,6 +24,16 @@ async function pruefeLayout(page, wo) {
   assert.equal(frei, true, `${wo}: „Weiter“ verdeckt oder außerhalb des Fensters`);
 }
 
+/** Global Constraint: Text ≥ 16 px. Prüft jedes HTML-Element mit eigenem Text (auch ausgeblendete, z. B. Tooltips). */
+async function pruefeSchrift(page, wo) {
+  const klein = await page.evaluate(() => [...document.querySelectorAll('#app *')]
+    .filter((e) => !(e instanceof SVGElement) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+    .map((e) => ({ e, px: parseFloat(getComputedStyle(e).fontSize) }))
+    .filter(({ px }) => px < 16)
+    .map(({ e, px }) => `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} ${px}px „${e.textContent.trim().slice(0, 30)}“`));
+  assert.deepEqual([...new Set(klein)], [], `${wo}: Schrift unter 16 px`);
+}
+
 for (const name of BROWSER) {
   for (const groesse of [{ width: 1366, height: 768 }, { width: 1920, height: 1080 }]) {
     test(`Gesamt: alle vier Lektionen in einer Sitzung, ${groesse.width}×${groesse.height} (${name})`, async () => {
@@ -51,10 +61,14 @@ for (const name of BROWSER) {
     });
   }
 
-  test(`Gesamt: 1280×650 (Windows 125 %) – kein horizontales Scrollen, „Weiter“ erreichbar (${name})`, async () => {
+  test(`Gesamt: 1280×650 (Windows 125 %) – kein horizontales Scrollen, „Weiter“ erreichbar, Schrift ≥ 16 px (${name})`, async () => {
     await mitBrowser(name, async (page, fehler) => {
+      await pruefeSchrift(page, 'Lernpfad');
       for (const [id, spiele] of LEKTIONEN) {
-        await spiele(page, { beiSchritt: (nr, phase) => pruefeLayout(page, `${id} Schritt ${nr} (${phase})`) });
+        await spiele(page, { beiSchritt: async (nr, phase) => {
+          await pruefeLayout(page, `${id} Schritt ${nr} (${phase})`);
+          await pruefeSchrift(page, `${id} Schritt ${nr} (${phase})`);
+        } });
       }
       assert.deepEqual(fehler, []);
     }, { width: 1280, height: 650 });
