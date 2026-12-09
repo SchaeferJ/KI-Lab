@@ -55,6 +55,27 @@ for (const name of BROWSER) {
     });
   });
 
+  test(`Lektion 3 bei 1280×650: nach dem Scheitern sind Hinweis und „Noch einmal versuchen“ im Bild (${name})`, async () => {
+    await mitBrowser(name, async (page, fehler) => {
+      await starte(page, 'l3');
+      await warteSchritt(page, 1, 7);
+      await weiter(page);
+      await warteSchritt(page, 2, 7);
+      await begruessen(page, () => 'winken');
+      await page.waitForTimeout(800); // sanftes Scrollen abwarten
+      const lage = await page.evaluate(() => {
+        const s = document.querySelector('.schritt').getBoundingClientRect();
+        const unten = Math.min(window.innerHeight, s.bottom), oben = Math.max(0, s.top);
+        return ['#ergebnis-l3 .hinweis', '#nochmal'].map((sel) => {
+          const r = document.querySelector(sel).getBoundingClientRect();
+          return { sel, imBild: r.top >= oben - 1 && r.bottom <= unten + 1, oben: r.top, unten: r.bottom, bereich: [oben, unten] };
+        });
+      });
+      for (const l of lage) assert.ok(l.imBild, JSON.stringify(l));
+      assert.deepEqual(fehler, []);
+    }, { width: 1280, height: 650 });
+  });
+
   test(`Lektion 3 komplett: Erfahrungstafel, Lernkurven, 3 von 3 Aufgaben (${name})`, async () => {
     await mitBrowser(name, async (page, fehler) => {
       let zellen = null, kurven = null, hell = null, beste = null;

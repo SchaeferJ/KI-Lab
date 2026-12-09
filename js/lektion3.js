@@ -104,13 +104,18 @@
           lob.textContent = `Geschafft! In deinen letzten 5 Begegnungen war das Alien ${ergebnis.begeistertLetzte5}-mal begeistert. Du hast gelernt, wie man es begrüßt.`;
           lob.hidden = false;
           ctx.weiter.freigeben();
+          zeigeErgebnis();
         } else {
           hinweis.textContent = `In deinen letzten 5 Begegnungen war das Alien nur ${ergebnis.begeistertLetzte5}-mal begeistert. Hast du bei jeder Farbe alle Gesten ausprobiert?`;
           hinweis.hidden = false;
           nochmal.hidden = false;
+          zeigeErgebnis();
         }
       }, REAKTION_MS));
     }
+
+    // Bei wenig Höhe (z. B. 125 % Skalierung) liegt das Ergebnis unter dem Rand: ins Bild holen.
+    const zeigeErgebnis = () => b.querySelector('#ergebnis-l3').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
     b.append(
       el('p', { text: 'Ein Alien kommt zu Besuch und begrüßt dich mit leuchtenden Antennen. Antworte mit einer Geste. Je nachdem, wie sie ankommt, reagiert es begeistert, freundlich oder beleidigt – und du bekommst Punkte. Welche Geste richtig gewesen wäre, sagt dir niemand. Gewertet werden deine letzten 5 Begegnungen.' }),
