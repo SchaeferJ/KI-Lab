@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>KI-Labor – Alien-Galerie (Entwicklung)</title>
+  <link rel="stylesheet" href="../css/labor.css">
+  <style>
+    .galerie { max-width: 1240px; margin: 0 auto; padding: 28px 36px 60px; }
+    .galerie h1 { font-size: 30px; }
+    .galerie h2 { font-size: 24px; margin-top: 34px; color: var(--violett); }
+    .galerie .notiz { color: var(--text-leise); max-width: 900px; }
+    .reihe { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin: 10px 0 18px; }
+    .reihe-titel { font-family: var(--schrift-titel); font-size: 20px; margin: 18px 0 4px; }
+    .karte { background: var(--flaeche); border: 2px solid var(--linie); border-radius: var(--radius); padding: 10px 12px 8px; text-align: center; }
+    .karte .bilder { display: flex; align-items: flex-end; gap: 10px; justify-content: center; }
+    .karte .unterschrift { font-size: 16px; color: var(--text-leise); margin-top: 4px; }
+    .paar { display: flex; gap: 14px; align-items: flex-end; padding: 10px; border: 2px dashed var(--linie); border-radius: var(--radius); }
+    .pfeil { font-size: 28px; color: var(--pink); align-self: center; }
+  </style>
+</head>
+<body>
+  <main class="galerie" id="galerie"></main>
+  <script src="../js/kern.js"></script>
+  <script src="../js/aliens.js"></script>
+  <script>
+    (function () {
+      const A = KILabor.aliens;
+      const REGELN = { Zorb: { augen: 1, finger: 4 }, Quib: { augen: 2, finger: 2 }, Flink: { augen: 3, finger: 3 } };
+      const TRAINING = {
+        Zorb: [['gruen', 'punkte'], ['violett', 'streifen'], ['orange', 'keins']],
+        Quib: [['gruen', 'streifen'], ['violett', 'keins'], ['orange', 'punkte']],
+        Flink: [['gruen', 'keins'], ['violett', 'punkte'], ['orange', 'streifen']]
+      };
+      const FARBNAME = { gruen: 'grün', violett: 'violett', orange: 'orange' };
+      const MUSTERNAME = { punkte: 'Punkte', streifen: 'Streifen', keins: 'ohne Muster' };
+      const FARBEN_B = ['#38BDF8', '#2DD4BF', '#7DD3FC', '#5EEAD4'];
+      const GRUPPEN_B = [['rund', 2], ['eckig', 4], ['lang', 6]];
+      const g = document.getElementById('galerie');
+      const html = [];
+      const karte = (bilder, text) =>
+        `<div class="karte"><div class="bilder">${bilder}</div><div class="unterschrift">${text}</div></div>`;
+      const beideA = (m) => A.svgA(m, 140) + A.svgA(m, 90);
+
+      html.push('<h1>Alien-Galerie</h1>');
+      html.push('<p class="notiz">Jedes Alien in 140 px und 90 px. Wichtig: Augen und Finger müssen auch in 90 px sicher zählbar sein, Planet B soll klar anders aussehen als Planet A.</p>');
+
+      html.push('<h2>Planet A · Trainings-Aliens (Lektion 1)</h2>');
+      html.push('<p class="notiz">Entscheidend sind Augen und Finger. Farbe und Muster lenken nur ab: Jede Farbe und jedes Muster kommt bei jeder Spezies genau einmal vor.</p>');
+      for (const [spezies, liste] of Object.entries(TRAINING)) {
+        const r = REGELN[spezies];
+        html.push(`<div class="reihe-titel">${spezies} · ${r.augen} ${r.augen === 1 ? 'Auge' : 'Augen'} · ${r.finger} Finger pro Hand</div><div class="reihe">`);
+        for (const [farbe, muster] of liste) {
+          html.push(karte(beideA({ ...r, farbe, muster }), `${FARBNAME[farbe]} · ${MUSTERNAME[muster]}`));
+        }
+        html.push('</div>');
+      }
+
+      html.push('<h2>Planet A · Täuschende Test-Aliens (Lektion 1)</h2>');
+      html.push('<p class="notiz">Zwei Test-Aliens tragen Farbe und Muster eines Trainings-Aliens einer anderen Spezies. Nur Augen und Finger verraten die richtige.</p><div class="reihe">');
+      const paare = [
+        [{ ...REGELN.Zorb, farbe: 'violett', muster: 'keins' }, 'Test: Zorb', { ...REGELN.Quib, farbe: 'violett', muster: 'keins' }, 'Training: Quib'],
+        [{ ...REGELN.Quib, farbe: 'gruen', muster: 'keins' }, 'Test: Quib', { ...REGELN.Flink, farbe: 'gruen', muster: 'keins' }, 'Training: Flink']
+      ];
+      for (const [t, tt, v, vt] of paare) {
+        html.push(`<div class="paar">${karte(A.svgA(t, 90), tt)}<span class="pfeil">≠</span>${karte(A.svgA(v, 90), vt)}</div>`);
+      }
+      html.push('</div>');
+
+      html.push('<h2>Planet A · Antennen (Lektion 3)</h2>');
+      html.push('<p class="notiz">Das Alien begrüßt dich mit leuchtenden Antennen in einer von drei Farben.</p><div class="reihe">');
+      for (const [antenne, name] of [['rot', 'rot'], ['blau', 'blau'], ['gelb', 'gelb']]) {
+        html.push(karte(beideA({ augen: 2, finger: 3, farbe: 'violett', muster: 'keins', antenne }), `Antenne ${name}`));
+      }
+      html.push('</div>');
+
+      html.push('<h2>Planet B · drei Gruppen (Lektion 2)</h2>');
+      html.push('<p class="notiz">Erkennbar an Körperform und Beinen. Die Farbe ist bei allen ein ähnlicher Blauton und verrät die Gruppe nicht.</p>');
+      for (const groesse of [90, 140]) {
+        html.push(`<div class="reihe-titel">${groesse} px</div>`);
+        for (const [form, beine] of GRUPPEN_B) {
+          html.push('<div class="reihe">' + FARBEN_B.map((farbe) =>
+            karte(A.svgB({ form, beine, farbe }, groesse), `${form} · ${beine} Beine`)).join('') + '</div>');
+        }
+      }
+      g.innerHTML = html.join('');
+    })();
+  </script>
+</body>
+</html>
