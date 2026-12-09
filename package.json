@@ -1,0 +1,14 @@
+{
+  "name": "ki-labor-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KI-Labor – Proof of Concept einer spielerischen KI-Lernumgebung (offline, Doppelklick)",
+  "scripts": {
+    "test": "node --test \"tests/einheit/**/*.test.cjs\"",
+    "e2e": "node --test --test-concurrency=1 \"tests/e2e/**/*.test.cjs\"",
+    "auszug": "node werkzeuge/auszug-erzeugen.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
