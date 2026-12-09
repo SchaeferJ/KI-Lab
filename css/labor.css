@@ -57,3 +57,113 @@ button:disabled { cursor: not-allowed; }
 #app {
   min-height: 100vh;
 }
+
+/* ---------- Lernpfad ---------- */
+.lernpfad {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px 40px 48px;
+}
+.kopf-start h1 {
+  font-size: 40px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.kopf-start h1::first-letter { color: var(--cyan); }
+.begruessung {
+  color: var(--text-leise);
+  max-width: 760px;
+  font-size: 19px;
+  margin-bottom: 28px;
+}
+.netz {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.netz-linien {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.netz-linien line { stroke-width: 3; stroke-linecap: round; }
+.netz-linien .linie { stroke: #475569; }
+.netz-linien .linie-erledigt { stroke: var(--cyan); stroke-opacity: 0.8; }
+.netz-linien .linie-gedimmt { stroke: #33405E; stroke-dasharray: 4 7; }
+.netz-linien .linie-quer { stroke: #2A3658; stroke-width: 2; stroke-dasharray: 2 8; }
+.kapitel { position: relative; z-index: 1; }
+.kapitel h2 {
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-leise);
+  border-bottom: 2px solid var(--linie);
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+.knoten-zeile {
+  padding-left: var(--versatz, 0);
+  margin-bottom: 18px;
+}
+.knoten {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  border: none;
+  color: var(--text);
+  text-align: left;
+  padding: 4px;
+  font-family: var(--schrift-text);
+}
+.knoten-kreis {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--schrift-titel);
+  font-size: 22px;
+  font-weight: 700;
+}
+.knoten-text { display: flex; flex-direction: column; }
+.knoten-titel { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.knoten-info {
+  font-size: 15px;
+  color: var(--text-gedimmt);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.knoten.spielbar .knoten-kreis {
+  background: #2E1F5E;
+  border: 3px solid var(--violett);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.6);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.knoten.spielbar:hover .knoten-kreis,
+.knoten.spielbar:focus-visible .knoten-kreis {
+  transform: scale(1.08);
+  box-shadow: 0 0 26px rgba(167, 139, 250, 0.9);
+}
+.knoten.spielbar:hover .knoten-titel { color: #fff; }
+.knoten.erledigt .knoten-kreis {
+  background: #0E3A47;
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.6);
+}
+.knoten.erledigt .knoten-info { color: var(--cyan); }
+.knoten.demnaechst { cursor: default; }
+.knoten.demnaechst .knoten-kreis {
+  width: 40px;
+  height: 40px;
+  margin: 7px;
+  background: #0F1424;
+  border: 3px dashed #33405E;
+}
+.knoten.demnaechst .knoten-titel { color: var(--text-gedimmt); font-weight: 500; }

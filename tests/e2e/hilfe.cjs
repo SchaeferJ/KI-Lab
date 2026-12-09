@@ -13,6 +13,7 @@ async function oeffne(name, groesse = { width: 1366, height: 768 }, pfad = path.
     ? await chromium.launch({ channel: 'msedge' })
     : await firefox.launch();
   const page = await browser.newPage({ viewport: groesse });
+  page.setDefaultTimeout(5000);
   const fehler = [];
   page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
   page.on('pageerror', (e) => fehler.push(String(e)));
