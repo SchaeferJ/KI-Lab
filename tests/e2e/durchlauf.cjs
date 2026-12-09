@@ -74,13 +74,18 @@ async function gruppenL2(page) {
 
 const feldL2 = (page, i) => page.locator('.gruppe').nth(i).locator('.gruppe-feld');
 
-/** Spielt Lektion 2 bis zum Abschluss (richtige Gruppen, Aufgaben richtig). */
-async function spieleL2(page) {
+/** Spielt Lektion 2 bis zum Abschluss (richtige Gruppen, Aufgaben richtig). beiSchritt(nr, phase) wie bei spieleL1. */
+async function spieleL2(page, { beiSchritt } = {}) {
+  const haken = async (nr, phase) => { if (beiSchritt) await beiSchritt(nr, phase); };
   const N = 7;
   await starte(page, 'l2');
   await warteSchritt(page, 1, N);
-  await weiter(page);
+  await haken(1, 'start');
+  await page.locator('#weiter:not([disabled])').waitFor({ timeout: LANG });
+  await haken(1, 'ende');
+  await page.locator('#weiter').click();
   await warteSchritt(page, 2, N);
+  await haken(2, 'start');
   const gruppen = await gruppenL2(page);
   for (let i = 0; i < 3; i++) await page.locator('#neue-gruppe').click();
   for (let i = 0; i < 3; i++) {
@@ -88,11 +93,16 @@ async function spieleL2(page) {
     await page.locator('.gruppe').nth(i).locator('input.gruppenname').fill(NAMEN_L2[i]);
   }
   await page.locator('#pruefen').click();
-  await weiter(page);
+  await page.locator('#weiter:not([disabled])').waitFor({ timeout: LANG });
+  await haken(2, 'ende');
+  await page.locator('#weiter').click();
   for (let nr = 3; nr <= N; nr++) {
     await warteSchritt(page, nr, N);
+    await haken(nr, 'start');
     if (nr >= 5) await page.locator('[data-richtig="ja"]').click();
-    await weiter(page);
+    await page.locator('#weiter:not([disabled])').waitFor({ timeout: LANG });
+    await haken(nr, 'ende');
+    await page.locator('#weiter').click();
   }
   await page.locator('#abschluss').waitFor();
 }
