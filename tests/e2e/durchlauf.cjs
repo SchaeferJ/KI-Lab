@@ -132,4 +132,43 @@ async function spieleL3(page, { beiSchritt } = {}) {
   await page.locator('#abschluss').waitFor();
 }
 
-module.exports = { LANG, starte, warteSchritt, weiter, ziehe, gruppenL2, feldL2, NAMEN_L2, spieleL1, spieleL2, begruessen, begruesseOptimal, spieleL3 };
+/** Lektion 4: klickt „Rechnen“ im i-ten Wortrechner und wartet auf das erste Ergebnis. */
+async function rechneL4(page, i) {
+  const r = page.locator('.wortrechner').nth(i);
+  await r.locator('.rechnen').click({ timeout: LANG });
+  await r.locator('.ergebnis').first().waitFor();
+}
+
+/** Lektion 4: füllt die ersten Wortfelder (Reihenfolge wie angezeigt). */
+async function fuelleL4(page, woerter) {
+  for (let i = 0; i < woerter.length; i++) await page.locator('input.wortfeld').nth(i).fill(woerter[i]);
+}
+
+/** Spielt Lektion 4 bis zum Abschluss (alle Aufgaben auf Anhieb). beiSchritt(nr, phase) wie bei spieleL1. */
+async function spieleL4(page, { beiSchritt } = {}) {
+  const haken = async (nr, phase) => { if (beiSchritt) await beiSchritt(nr, phase); };
+  const N = 9;
+  await starte(page, 'l4');
+  for (let nr = 1; nr <= N; nr++) {
+    await warteSchritt(page, nr, N);
+    await haken(nr, 'start');
+    if (nr === 2) {
+      await page.locator('.rate-knopf').first().click();
+      await rechneL4(page, 0);
+      await rechneL4(page, 1);
+    }
+    if (nr === 3) {
+      await fuelleL4(page, ['Berlin', 'Deutschland', 'Tschechien']);
+      await rechneL4(page, 0);
+    }
+    if (nr === 4) await rechneL4(page, 0);
+    if (nr === 5) { await rechneL4(page, 0); await rechneL4(page, 1); }
+    if (nr === 7 || nr === 8) await page.locator('[data-richtig="ja"]').click();
+    await page.locator('#weiter:not([disabled])').waitFor({ timeout: LANG });
+    await haken(nr, 'ende');
+    await page.locator('#weiter').click();
+  }
+  await page.locator('#abschluss').waitFor();
+}
+
+module.exports = { LANG, starte, warteSchritt, weiter, ziehe, gruppenL2, feldL2, NAMEN_L2, spieleL1, spieleL2, begruessen, begruesseOptimal, spieleL3, spieleL4, rechneL4, fuelleL4 };
