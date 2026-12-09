@@ -39,10 +39,14 @@ for (const name of BROWSER) {
       await warteSchritt(page, 3, 7);
       await page.waitForTimeout(1500);
       assert.equal(await page.locator('#weiter').isDisabled(), true, 'Zeitraffer läuft noch');
-      await page.locator('#schliessen').click();
+      // Griff auf den Zähler behalten: Laufen alte Zeitgeber weiter, ändern sie ihn auch nach dem Abbruch.
+      const zaehler = await page.locator('.ki-zaehler').elementHandle();
+      await page.locator('#schliessen').click(); // räumt synchron auf
+      const zaehlerVorher = await zaehler.evaluate((e) => e.textContent);
       await page.evaluate(() => KILabor.starteLektion('l3'));
       await warteSchritt(page, 1, 7);
       await page.waitForTimeout(1200); // alte Zeitgeber dürften hier feuern
+      assert.equal(await zaehler.evaluate((e) => e.textContent), zaehlerVorher, 'Zeitraffer läuft nach dem Abbruch weiter');
       assert.equal(await page.locator('[data-zelle]').count(), 0);
       await weiter(page);
       await warteSchritt(page, 2, 7);
