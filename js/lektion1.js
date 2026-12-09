@@ -194,25 +194,25 @@
       antworten: [
         { text: 'Nein, denn die KI müsste die Teams erst selbst erfinden.', richtig: false,
           hinweis: 'Die Teams sind schon bekannt: Bei jeder alten Anfrage steht dabei, wer zuständig war. Genau solche Lösungen braucht überwachtes Lernen.' },
-        { text: 'Ja, denn es gibt viele Beispiele, bei denen die richtige Antwort – das zuständige Team – bekannt ist.', richtig: true },
-        { text: 'Nein, denn eine KI kann keine Texte lesen.', richtig: false,
-          hinweis: 'KI kann sehr wohl mit Texten arbeiten – denk an den Spamfilter. Entscheidend ist: Gibt es Beispiele mit bekannter richtiger Antwort?' }
+        { text: 'Ja, denn bei jeder alten Anfrage steht das richtige Team dabei.', richtig: true },
+        { text: 'Nein, denn neue Anfragen sind meist ganz anders formuliert als die alten.', richtig: false,
+          hinweis: 'Genau dafür lernt die KI aus den Beispielen eine Regel: Sie soll auch neue, anders formulierte Anfragen dem richtigen Team zuordnen.' }
       ]
     },
     {
       situation: 'Ein Online-Shop möchte herausfinden, welche Kundengruppen es überhaupt gibt. Es gibt viele Einkaufsdaten, aber niemand hat die Kunden bisher in Gruppen eingeteilt.',
       antworten: [
-        { text: 'Ja, denn es gibt sehr viele Kundendaten.', richtig: false,
+        { text: 'Ja, denn es gibt sehr viele Kundendaten aus vielen Jahren.', richtig: false,
           hinweis: 'Viele Daten allein reichen nicht. Überwachtes Lernen braucht Beispiele, bei denen die richtige Antwort schon dabeisteht – hier hat aber noch niemand Gruppen festgelegt.' },
-        { text: 'Ja, denn die KI kann die richtigen Gruppen einfach erraten.', richtig: false,
-          hinweis: 'Ohne Lösungen gibt es nichts, woraus die KI eine Regel lernen könnte. Raten ist kein Lernen.' },
-        { text: 'Nein, denn es gibt keine Beispiele, bei denen die richtige Gruppe schon bekannt ist.', richtig: true }
+        { text: 'Ja, denn die KI kann aus den Einkäufen lernen, wer zusammengehört.', richtig: false,
+          hinweis: 'Das kann sie – aber ohne Lösungen. Gruppen selbst entdecken heißt unüberwachtes Lernen. Mehr dazu in Lektion 2.' },
+        { text: 'Nein, denn noch hat niemand Gruppen festgelegt.', richtig: true }
       ]
     },
     {
       situation: 'Eine Versicherung hat viele alte Schadensmeldungen. Bei jeder wurde später festgestellt, ob es Betrug war oder nicht. Neue Meldungen sollen automatisch als auffällig markiert werden.',
       antworten: [
-        { text: 'Ja, denn bei den alten Meldungen ist bekannt, ob es Betrug war – das sind die Lösungen.', richtig: true },
+        { text: 'Ja, denn bei den alten Meldungen steht dabei, ob es Betrug war.', richtig: true },
         { text: 'Nein, denn die KI weiß nicht, was Betrug ist.', richtig: false,
           hinweis: 'Genau das lernt sie – aus den alten Meldungen, bei denen „Betrug“ oder „kein Betrug“ dabeisteht. So wie du die Arten aus dem Bestimmungsbuch gelernt hast.' },
         { text: 'Nein, denn dafür muss vorher jemand die Regeln programmieren.', richtig: false,

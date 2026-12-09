@@ -259,30 +259,30 @@
     {
       situation: 'Ein Lagerroboter soll lernen, Pakete möglichst sanft zu greifen. Er probiert verschiedene Griffe aus und bekommt jedes Mal eine Rückmeldung, ob das Paket heil geblieben ist.',
       antworten: [
-        { text: 'Überwachtes Lernen, denn es gibt Beispiele mit Lösungen.', richtig: false,
-          hinweis: 'Es gibt keine fertigen Beispiele mit dem richtigen Griff. Der Roboter probiert selbst aus und bekommt nur eine Rückmeldung.' },
-        { text: 'Unüberwachtes Lernen, denn der Roboter sortiert die Pakete in Gruppen.', richtig: false,
-          hinweis: 'Hier geht es nicht ums Gruppieren. Der Roboter trifft Entscheidungen und lernt aus der Rückmeldung.' },
+        { text: 'Überwachtes Lernen, denn der Roboter bekommt nach jedem Griff gesagt, ob er gut war.', richtig: false,
+          hinweis: 'Er erfährt nur, wie es ausgegangen ist – den richtigen Griff zeigt ihm vorher niemand. Lernen durch Ausprobieren und Rückmeldung ist bestärkendes Lernen.' },
+        { text: 'Unüberwachtes Lernen, denn niemand gibt dem Roboter Lösungen vor.', richtig: false,
+          hinweis: 'Stimmt, Lösungen gibt es keine. Aber der Roboter sucht keine Gruppen: Er trifft Entscheidungen und lernt aus der Rückmeldung.' },
         { text: 'Bestärkendes Lernen, denn der Roboter lernt durch Ausprobieren und Rückmeldung.', richtig: true }
       ]
     },
     {
       situation: 'Die Personalabteilung hat tausende Weiterbildungsanfragen, die bereits dem passenden Kurs zugeordnet wurden. Neue Anfragen sollen automatisch einen Kursvorschlag bekommen.',
       antworten: [
-        { text: 'Überwachtes Lernen, denn bei den alten Anfragen steht der passende Kurs als Lösung dabei.', richtig: true },
+        { text: 'Überwachtes Lernen, denn zu jeder alten Anfrage ist der passende Kurs bekannt.', richtig: true },
         { text: 'Bestärkendes Lernen, denn die KI soll gute Vorschläge machen.', richtig: false,
           hinweis: 'Gute Vorschläge will man immer. Entscheidend ist: Es gibt schon Beispiele mit der richtigen Antwort – das spricht für überwachtes Lernen.' },
-        { text: 'Unüberwachtes Lernen, denn die KI soll Anfragen ordnen.', richtig: false,
+        { text: 'Unüberwachtes Lernen, denn die KI soll die Anfragen nach Themen ordnen.', richtig: false,
           hinweis: 'Die Kurse stehen schon fest und sind bei jeder alten Anfrage vermerkt. Es müssen keine neuen Gruppen entdeckt werden.' }
       ]
     },
     {
       situation: 'Ein Online-Händler möchte Produkte finden, die oft auf ähnliche Weise gekauft werden. Vorgegebene Kategorien gibt es dafür nicht.',
       antworten: [
-        { text: 'Bestärkendes Lernen, denn der Händler will mehr verkaufen.', richtig: false,
-          hinweis: 'Mehr verkaufen ist das Ziel – aber hier probiert niemand Entscheidungen aus und bekommt Belohnungen. Es sollen Gruppen gefunden werden.' },
-        { text: 'Unüberwachtes Lernen, denn die KI soll ohne Lösungen Gruppen ähnlicher Produkte finden.', richtig: true },
-        { text: 'Überwachtes Lernen, denn es gibt viele Verkaufsdaten.', richtig: false,
+        { text: 'Bestärkendes Lernen, denn jeder Kauf ist eine Rückmeldung, was Kunden gefällt.', richtig: false,
+          hinweis: 'Klingt nach Rückmeldung – aber hier probiert niemand Entscheidungen aus, um Belohnungen zu sammeln. Gesucht sind Gruppen ähnlicher Produkte, ohne Vorgaben.' },
+        { text: 'Unüberwachtes Lernen, denn es gibt keine vorgegebenen Kategorien.', richtig: true },
+        { text: 'Überwachtes Lernen, denn es gibt sehr viele Verkaufsdaten aus dem Shop.', richtig: false,
           hinweis: 'Viele Daten allein sind keine Lösungen. Niemand hat vorher festgelegt, welche Produkte zusammengehören.' }
       ]
     }

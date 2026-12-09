@@ -252,7 +252,7 @@
       situation: 'Ein Obstbetrieb hat viele Fotos von Äpfeln. Bei jedem Foto ist vermerkt, ob der Apfel in „Klasse 1“ oder „Klasse 2“ einsortiert wurde. Eine Kamera soll neue Äpfel automatisch einsortieren.',
       antworten: [
         { text: 'Überwachtes Lernen, denn zu jedem Foto ist die richtige Klasse bekannt.', richtig: true },
-        { text: 'Unüberwachtes Lernen, denn die KI soll die Äpfel in Gruppen sortieren.', richtig: false,
+        { text: 'Unüberwachtes Lernen, denn die KI soll die Äpfel in zwei Gruppen sortieren.', richtig: false,
           hinweis: 'Dass sortiert wird, entscheidet es nicht. Hier steht die richtige Klasse schon bei jedem Foto – das sind Lösungen. Also überwachtes Lernen.' },
         { text: 'Unüberwachtes Lernen, denn Fotos haben keine Lösungen.', richtig: false,
           hinweis: 'Doch: Jemand hat jedes Foto schon einer Klasse zugeordnet. Genau diese Zuordnung ist die Lösung.' }
@@ -261,9 +261,9 @@
     {
       situation: 'Ein Verlag hat zehntausende Leserbriefe. Er möchte wissen, über welche Themen die Leute schreiben. Vorgegebene Themen gibt es nicht.',
       antworten: [
-        { text: 'Überwachtes Lernen, denn es gibt sehr viele Briefe.', richtig: false,
+        { text: 'Überwachtes Lernen, denn es gibt zehntausende Briefe als Beispiele.', richtig: false,
           hinweis: 'Die Menge entscheidet nicht. Es gibt keine Briefe, bei denen das Thema schon dabeisteht – also keine Lösungen.' },
-        { text: 'Unüberwachtes Lernen, denn die KI soll selbst Gruppen ähnlicher Briefe finden – ohne vorgegebene Lösungen.', richtig: true },
+        { text: 'Unüberwachtes Lernen, denn die Themen sind noch unbekannt.', richtig: true },
         { text: 'Überwachtes Lernen, denn am Ende sollen die Themen Namen bekommen.', richtig: false,
           hinweis: 'Die Namen vergibt der Mensch erst hinterher – so wie du deinen Alien-Gruppen Namen gegeben hast. Beim Lernen selbst gab es keine Lösungen.' }
       ]
@@ -275,7 +275,7 @@
           hinweis: 'Daten allein sind noch keine Lösungen. Es fehlt die Angabe, zu welcher Gruppe ein Kunde gehört – die soll ja erst gefunden werden.' },
         { text: 'Überwachtes Lernen, denn die Tarife sind schon bekannt.', richtig: false,
           hinweis: 'Die Tarife sollen erst entstehen. Welche Gruppen es gibt, ist noch offen – genau das findet unüberwachtes Lernen heraus.' },
-        { text: 'Unüberwachtes Lernen, denn die Gruppen sind noch unbekannt und sollen erst entdeckt werden.', richtig: true }
+        { text: 'Unüberwachtes Lernen, denn die Gruppen sollen erst entdeckt werden.', richtig: true }
       ]
     }
   ];

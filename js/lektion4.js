@@ -261,20 +261,20 @@
       antworten: [
         { text: 'Nirgends: Eine KI entscheidet immer neutral, weil sie keine Gefühle hat.', richtig: false,
           hinweis: 'Gefühle hat die KI nicht – aber sie übernimmt die Muster aus ihren Daten, auch alte Ungleichheiten.' },
-        { text: 'Die KI könnte das alte Muster übernehmen und Bewerberinnen schlechter einstufen. Man sollte prüfen, ob gleich gute Bewerbungen von Frauen und Männern gleich bewertet werden.', richtig: true },
-        { text: 'Das einzige Risiko ist, dass die KI zu langsam arbeitet.', richtig: false,
-          hinweis: 'Tempo ist hier nicht das Problem. Die Trainingsdaten enthalten ein einseitiges Muster – und das kann die KI übernehmen.' }
+        { text: 'Die KI könnte das alte Muster übernehmen und Bewerberinnen schlechter einstufen.', richtig: true },
+        { text: 'Kein Risiko, solange in den Bewerbungen nirgends steht, ob sich eine Frau oder ein Mann bewirbt.', richtig: false,
+          hinweis: 'Leider doch: Die KI findet Umwege – etwa Vereine, Hobbys oder Schulen, die vor allem Frauen nennen. So war es auch beim Bewerbungsfilter des Onlinehändlers.' }
       ]
     },
     {
       situation: 'Eine Kollegin lässt einen Textassistenten eine Stellenanzeige für eine Pflegekraft schreiben. Ihr fällt auf, dass der Text nur Frauen anspricht.',
       frage: 'Wie prüft sie am besten, ob dahinter ein Muster steckt?',
       antworten: [
-        { text: 'Sie hält sofort fest, dass der Assistent Vorurteile hat.', richtig: false,
-          hinweis: 'Ein einzelner Treffer kann Zufall sein. Erst eine Gegenprobe zeigt, ob wirklich ein Muster dahintersteckt.' },
+        { text: 'Sie fragt den Assistenten, ob er Vorurteile hat, und verlässt sich auf seine Antwort.', richtig: false,
+          hinweis: 'Was der Assistent über sich selbst sagt, ist nicht verlässlich. Aussagekräftig ist nur eine Gegenprobe: dieselbe Anfrage für andere Berufe stellen und vergleichen.' },
         { text: 'Gar nicht – ein einzelnes Ergebnis sagt nichts aus.', richtig: false,
           hinweis: 'Ein einzelnes Ergebnis beweist nichts, ist aber ein Warnsignal. Man sollte es mit einer Gegenprobe prüfen.' },
-        { text: 'Sie macht die Gegenprobe: dieselbe Anfrage mehrmals und für andere Berufe stellen, etwa für einen Ingenieur, und die Texte vergleichen.', richtig: true }
+        { text: 'Sie stellt dieselbe Anfrage mehrmals und für andere Berufe, etwa Ingenieur, und vergleicht die Texte.', richtig: true }
       ]
     }
   ];
