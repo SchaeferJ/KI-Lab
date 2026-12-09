@@ -7,7 +7,13 @@
   <link rel="stylesheet" href="css/labor.css">
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app">
+    <!-- Nur sichtbar, wenn css/ und js/ fehlen (z. B. index.html direkt aus der ZIP-Ansicht geöffnet). -->
+    <p id="ohne-dateien" style="font: 20px/1.5 'Segoe UI', system-ui, sans-serif; max-width: 36em; margin: 3em auto; padding: 0 1em;">
+      Das KI-Labor kann so nicht starten. Bitte die ZIP-Datei zuerst entpacken (Rechtsklick → „Alle extrahieren …“)
+      und dann im entpackten Ordner die Datei index.html öffnen. Die Ordner „css“, „js“ und „daten“ müssen neben der index.html liegen.
+    </p>
+  </div>
   <script src="js/kern.js"></script>
   <script src="js/aufgabe.js"></script>
   <script src="js/app.js"></script>
