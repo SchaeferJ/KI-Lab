@@ -176,7 +176,7 @@
     lauf.banner.hidden = !s.rolle;
     lauf.titelEl.textContent = s.titel;
     lauf.bereich.innerHTML = '';
-    lauf.weiterKnopf.textContent = i === n - 1 ? 'Abschließen' : 'Weiter';
+    lauf.weiterKnopf.textContent = s.weiterText || (i === n - 1 ? 'Abschließen' : 'Weiter');
     lauf.gesperrt = !!s.sperrt;
 
     // Schrittwechsel: kurz sperren (Doppelklicks ignorieren) und einblenden
