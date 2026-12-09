@@ -169,6 +169,13 @@
             ctx.weiter.freigeben();
             return;
           }
+          if (terme.filter((t) => String(t.wort).trim() !== '').length < 3) {
+            // z. B. Enter nach dem ersten Wort: noch kein richtiger Versuch, also auch kein Fehlversuch
+            hinweis.textContent = `Ergebnis: ${top.anzeige}. Fülle noch alle drei Felder aus: eine Hauptstadt mit +, ihr Land mit − und ein Land mit +.`;
+            hinweis.hidden = false;
+            hinweis.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            return;
+          }
           ersterVersuch = false;
           const mitTschechien = terme.some((t) => t.vorzeichen > 0 && K.woerter.finde(m, t.wort) === tschechien);
           hinweis.textContent = `Ergebnis: ${top.anzeige} – das ist nicht die Hauptstadt von Tschechien. ` + (mitTschechien

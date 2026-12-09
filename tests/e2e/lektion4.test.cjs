@@ -59,6 +59,30 @@ for (const name of BROWSER) {
     });
   });
 
+  test(`Lektion 4: Enter nach dem ersten Wort zählt nicht als Fehlversuch (${name})`, async () => {
+    await mitBrowser(name, async (page, fehler) => {
+      await starte(page, 'l4');
+      await warteSchritt(page, 1, 9);
+      await weiter(page);
+      await warteSchritt(page, 2, 9);
+      await page.locator('.rate-knopf').first().click();
+      await rechneL4(page, 0);
+      await rechneL4(page, 1);
+      await weiter(page);
+      await warteSchritt(page, 3, 9);
+      await fuelleL4(page, ['Berlin']);
+      await page.locator('input.wortfeld').nth(0).press('Enter');
+      await page.locator('.wortrechner .ergebnis').first().waitFor({ timeout: LANG });
+      assert.match(await text(page.locator('.hinweis:not([hidden])')), /alle drei Felder/);
+      assert.equal(await page.locator('#weiter').isDisabled(), true);
+      await fuelleL4(page, ['Berlin', 'Deutschland', 'Tschechien']);
+      await page.locator('.wortrechner .rechnen').click();
+      await page.locator('#weiter:not([disabled])').waitFor({ timeout: LANG });
+      assert.match(await text(page.locator('.lob:not([hidden])')), /auf Anhieb/);
+      assert.deepEqual(fehler, []);
+    });
+  });
+
   test(`Lektion 4: falsche Rechnung gibt Hinweis, danach Prag; Ladefehler (${name})`, async () => {
     await mitBrowser(name, async (page, fehler) => {
       await starte(page, 'l4');
