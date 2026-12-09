@@ -32,3 +32,13 @@ test('svgA ist deterministisch und hat Farben und Antennen wie festgelegt', () =
   assert.deepEqual(K.aliens.FARBEN_A, { gruen: '#4ADE80', violett: '#C084FC', orange: '#FB923C' });
   assert.deepEqual(K.aliens.ANTENNE, { rot: '#F87171', blau: '#60A5FA', gelb: '#FACC15' });
 });
+
+test('svgA zeigt auf Wunsch eine Stimmung (begeistert, freundlich, beleidigt)', () => {
+  const basis = { augen: 2, finger: 3, farbe: 'violett', muster: 'keins', antenne: 'rot' };
+  assert.ok(!K.aliens.svgA(basis).includes('stimmung'));
+  for (const s of ['begeistert', 'freundlich', 'beleidigt']) {
+    const svg = K.aliens.svgA({ ...basis, stimmung: s });
+    assert.ok(svg.includes(`data-stimmung="${s}"`) && svg.includes(`class="mund-${s}"`), s);
+  }
+  assert.notEqual(K.aliens.svgA({ ...basis, stimmung: 'begeistert' }), K.aliens.svgA({ ...basis, stimmung: 'beleidigt' }));
+});

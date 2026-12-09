@@ -93,13 +93,37 @@
     s += `<ellipse cx="${KA.cx}" cy="${KA.cy}" rx="${KA.rx}" ry="${KA.ry}" fill="${farbe}" stroke="${kontur}" stroke-width="2.5"/>`;
     s += musterA(m.muster, farbe);
     s += augenA(m.augen);
-    s += `<path d="M52 68 Q60 74 68 68" fill="none" stroke="${KONTUR}" stroke-width="2.5" stroke-linecap="round"/>`;
+    s += mundA(m.stimmung, m.augen);
     // Hände mit Fingern
     s += handA(20, 57, -125, m.finger, farbe);
     s += handA(100, 57, -55, m.finger, farbe);
     const daten = { augen: m.augen, finger: m.finger, farbe: m.farbe, muster: m.muster };
     if (m.antenne) daten.antenne = m.antenne;
+    if (m.stimmung) daten.stimmung = m.stimmung;
     return wurzel(groesse, daten, s);
+  }
+
+  /** Mund (und bei „beleidigt“ Brauen) je nach Stimmung; ohne Stimmung ein neutrales Lächeln. */
+  function mundA(stimmung, augen) {
+    const linie = `fill="none" stroke="${KONTUR}" stroke-width="2.5" stroke-linecap="round"`;
+    if (stimmung === 'begeistert') {
+      return `<path class="mund-begeistert" d="M48 64 Q60 84 72 64 Z" fill="${KONTUR}" stroke="${KONTUR}" stroke-width="2" stroke-linejoin="round"/>` +
+        `<path d="M54 73 Q60 79 66 73" fill="#F472B6"/>`;
+    }
+    if (stimmung === 'freundlich') return `<path class="mund-freundlich" d="M50 67 Q60 76 70 67" ${linie}/>`;
+    if (stimmung === 'beleidigt') {
+      const xs = { 1: [60], 2: [47, 73], 3: [41, 60, 79] }[augen];
+      const brauen = xs.map((x) => {
+        const links = x < 60 || (x === 60 && augen === 1);
+        return links && x !== 60
+          ? `<line x1="${x - 9}" y1="38" x2="${x + 6}" y2="43" ${linie}/>`
+          : x === 60
+            ? `<line x1="${x - 8}" y1="40" x2="${x + 8}" y2="40" ${linie}/>`
+            : `<line x1="${x + 9}" y1="38" x2="${x - 6}" y2="43" ${linie}/>`;
+      }).join('');
+      return `<path class="mund-beleidigt" d="M51 74 Q60 65 69 74" ${linie}/>` + brauen;
+    }
+    return `<path d="M52 68 Q60 74 68 68" ${linie}/>`;
   }
 
   /* ---------- Planet B ---------- */

@@ -97,4 +97,39 @@ async function spieleL2(page) {
   await page.locator('#abschluss').waitFor();
 }
 
-module.exports = { LANG, starte, warteSchritt, weiter, ziehe, gruppenL2, feldL2, NAMEN_L2, spieleL1, spieleL2 };
+/** Spielt die 15 Begegnungen in Lektion 3. wahl(farbe, nr) liefert die Geste. Wartet auf das Ergebnis. */
+async function begruessen(page, wahl) {
+  for (let i = 1; i <= 15; i++) {
+    await page.locator('#begegnung', { hasText: `Begegnung ${i} / 15` }).waitFor();
+    await page.locator('[data-geste]:not([disabled])').first().waitFor();
+    const farbe = await page.locator('#gast [data-antenne]').getAttribute('data-antenne');
+    await page.locator(`[data-geste="${await wahl(farbe, i)}"]`).click();
+  }
+  await page.locator('#ergebnis-l3 .lob:not([hidden]), #ergebnis-l3 .hinweis:not([hidden])').first().waitFor({ timeout: LANG });
+}
+
+/** Optimal begrüßen (mit Kenntnis der Reaktionstabelle). */
+async function begruesseOptimal(page) {
+  const beste = await page.evaluate(() => Object.fromEntries(KILabor.l3.FARBEN.map((f) =>
+    [f, KILabor.l3.GESTEN.find((g) => KILabor.l3.REAKTION[f][g] === 'begeistert')])));
+  await begruessen(page, (farbe) => beste[farbe]);
+}
+
+/** Spielt Lektion 3 bis zum Abschluss. beiSchritt(nr, phase) wie bei spieleL1. */
+async function spieleL3(page, { beiSchritt } = {}) {
+  const haken = async (nr, phase) => { if (beiSchritt) await beiSchritt(nr, phase); };
+  const N = 7;
+  await starte(page, 'l3');
+  for (let nr = 1; nr <= N; nr++) {
+    await warteSchritt(page, nr, N);
+    await haken(nr, 'start');
+    if (nr === 2) await begruesseOptimal(page);
+    if (nr >= 5) await page.locator('[data-richtig="ja"]').click();
+    await page.locator('#weiter:not([disabled])').waitFor({ timeout: LANG });
+    await haken(nr, 'ende');
+    await page.locator('#weiter').click();
+  }
+  await page.locator('#abschluss').waitFor();
+}
+
+module.exports = { LANG, starte, warteSchritt, weiter, ziehe, gruppenL2, feldL2, NAMEN_L2, spieleL1, spieleL2, begruessen, begruesseOptimal, spieleL3 };

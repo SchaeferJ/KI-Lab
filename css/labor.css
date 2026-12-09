@@ -598,3 +598,94 @@ button:disabled { cursor: not-allowed; }
 .gruppe-feld .alien-karte svg { width: 64px; height: 64px; }
 .gruppe-feld { min-height: 80px; }
 .vorrat:empty { min-height: 56px; }
+
+/* ---------- Lektion 3 ---------- */
+.begruessung-buehne { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+.gast-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--flaeche);
+  border: 2px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.gast svg { display: block; }
+.reaktion { min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.reaktion-frage { color: var(--text-leise); }
+.reaktion-wort { font-family: var(--schrift-titel); font-size: 26px; font-weight: 700; }
+.reaktion-wort.klein { font-size: 19px; }
+.reaktion-wort.begeistert, .chip-zeichen.begeistert { color: var(--gruen-ok); }
+.reaktion-wort.freundlich, .chip-zeichen.freundlich { color: var(--cyan); }
+.reaktion-wort.beleidigt, .chip-zeichen.beleidigt { color: var(--rot-fehler); }
+.reaktion-punkte { color: var(--text-leise); font-size: 17px; }
+.steuer-panel { display: flex; flex-direction: column; gap: 12px; }
+.anzeige-zeile { display: flex; justify-content: space-between; font-family: var(--schrift-titel); font-size: 20px; }
+.punkte-anzeige { color: var(--cyan); font-weight: 700; }
+.gesten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.geste {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  color: var(--text);
+  background: var(--flaeche-hell);
+  border: 2px solid var(--violett);
+  border-radius: var(--radius);
+  font-size: 18px;
+  transition: transform 0.1s, background 0.15s;
+}
+.geste:hover:not(:disabled) { background: rgba(167, 139, 250, 0.2); transform: translateY(-1px); }
+.geste:disabled { opacity: 0.45; cursor: default; }
+.gesten-icon { display: block; }
+.verlauf-titel { color: var(--text-leise); font-size: 16px; }
+.begegnungs-verlauf { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; }
+.verlauf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+}
+.chip-farbe { width: 12px; height: 12px; border-radius: 50%; display: inline-block; box-shadow: 0 0 6px currentColor; }
+.chip-farbe.gross { width: 16px; height: 16px; margin-right: 8px; }
+.chip-icon svg { display: block; color: var(--text-leise); }
+.chip-zeichen { font-family: var(--schrift-titel); font-weight: 700; min-width: 16px; text-align: center; }
+.begruessung-ergebnis { margin-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.begruessung-ergebnis .hinweis, .begruessung-ergebnis .lob { margin-top: 0; }
+
+.ki3-buehne { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
+.ki3-links { display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--flaeche); border: 2px solid var(--linie); border-radius: var(--radius); padding: 10px; }
+.ki3-wahl { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 92px; }
+.ki3-geste { display: inline-flex; align-items: center; gap: 6px; font-family: var(--schrift-titel); }
+.ki3-modus { font-size: 15px; padding: 1px 10px; border-radius: 10px; }
+.ki3-modus.erkunden { background: rgba(244, 114, 182, 0.18); color: var(--pink); }
+.ki3-modus.nutzen { background: rgba(34, 211, 238, 0.15); color: var(--cyan); }
+.ki3-tafel h3 { font-size: 20px; margin-bottom: 8px; }
+.tafel { display: grid; grid-template-columns: 120px repeat(3, minmax(90px, 1fr)); gap: 8px; max-width: 620px; }
+.tafel-kopf { display: flex; flex-direction: column; align-items: center; color: var(--text-leise); font-size: 16px; }
+.tafel-farbe { display: flex; align-items: center; font-family: var(--schrift-titel); font-size: 18px; }
+.tafel-zelle {
+  height: 54px;
+  border-radius: 8px;
+  border: 2px solid var(--linie);
+  background: var(--flaeche-hell);
+  transition: background 0.15s;
+}
+.tafel-zelle.unprobiert { border-style: dashed; }
+.tafel-zelle.aktiv { border-color: #fff; }
+.kurven { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.kurve { background: var(--flaeche); border: 2px solid var(--linie); border-radius: var(--radius); padding: 8px 12px; }
+.kurve h3 { font-size: 18px; margin-bottom: 4px; }
+.kurve-bild svg { display: block; width: 100%; height: 90px; }
+.kurve-bild rect.begeistert { fill: var(--gruen-ok); }
+.kurve-bild rect.freundlich { fill: var(--cyan); }
+.kurve-bild rect.beleidigt { fill: var(--rot-fehler); }
+.kurve-bild .grundlinie { stroke: var(--linie); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.kurve-bild .mittel { fill: none; stroke: #fff; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.kurven-legende { grid-column: 1 / -1; color: var(--text-leise); font-size: 16px; margin: 0; }
+.vergleich-tabelle.drei { grid-template-columns: repeat(3, 1fr); }
