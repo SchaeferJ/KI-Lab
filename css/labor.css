@@ -167,3 +167,205 @@ button:disabled { cursor: not-allowed; }
   border: 3px dashed #33405E;
 }
 .knoten.demnaechst .knoten-titel { color: var(--text-gedimmt); font-weight: 500; }
+
+[hidden] { display: none !important; }
+
+/* ---------- Knöpfe ---------- */
+.knopf-haupt {
+  background: var(--violett);
+  color: #160B33;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 34px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.45);
+  transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
+}
+.knopf-haupt:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 26px rgba(167, 139, 250, 0.75); }
+.knopf-haupt:disabled { background: #3B3460; color: #8B85AE; box-shadow: none; }
+.knopf-neben {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 10px 22px;
+}
+.knopf-neben:hover:not(:disabled) { border-color: var(--violett); }
+
+/* ---------- Lektionsrahmen ---------- */
+.lektion {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.lektion-kopf {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 28px;
+  background: rgba(11, 16, 32, 0.85);
+  border-bottom: 2px solid var(--linie);
+}
+.lektion-name {
+  font-family: var(--schrift-titel);
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 42%;
+}
+.schritt-anzeige {
+  font-family: var(--schrift-titel);
+  font-size: 17px;
+  color: var(--text-leise);
+  white-space: nowrap;
+}
+.fortschritt {
+  flex: 1;
+  min-width: 80px;
+  height: 12px;
+  background: var(--flaeche-hell);
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.fortschritt-balken {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--violett), var(--cyan));
+  transition: width 0.3s;
+}
+.schliessen {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--linie);
+  color: var(--text-leise);
+  font-size: 20px;
+  line-height: 1;
+}
+.schliessen:hover { color: #fff; border-color: var(--pink); }
+.rolle-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.08), rgba(167, 139, 250, 0.32), rgba(167, 139, 250, 0.08));
+  border-bottom: 2px solid var(--violett);
+  color: #fff;
+  font-family: var(--schrift-titel);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(167, 139, 250, 0.9);
+  box-shadow: 0 4px 24px rgba(167, 139, 250, 0.35);
+}
+.rolle-symbol {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--violett);
+  box-shadow: 0 0 12px var(--violett);
+  animation: pulsieren 1.6s ease-in-out infinite;
+}
+@keyframes pulsieren { 50% { transform: scale(0.7); opacity: 0.6; } }
+.schritt {
+  flex: 1;
+  overflow-y: auto;
+  padding: 26px 40px 30px;
+}
+.schritt-innen {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.schritt-titel { font-size: 28px; margin-bottom: 16px; }
+.einblenden { animation: einblenden 0.28s ease-out; }
+@keyframes einblenden { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.lektion-fuss {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 28px;
+  border-top: 2px solid var(--linie);
+  background: rgba(11, 16, 32, 0.85);
+}
+
+/* ---------- Aufgaben-Baustein ---------- */
+.aufgabe { max-width: 900px; }
+.aufgabe-frage { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+.antworten { display: flex; flex-direction: column; gap: 10px; }
+.antwort {
+  text-align: left;
+  font-family: var(--schrift-text);
+  font-size: 18px;
+  color: var(--text);
+  background: var(--flaeche);
+  border: 2px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.antwort:hover:not(:disabled) { border-color: var(--violett); background: var(--flaeche-hell); }
+.antwort:disabled { cursor: default; }
+.antwort.falsch { border-color: var(--rot-fehler); color: var(--text-leise); text-decoration: line-through; text-decoration-color: rgba(248, 113, 113, 0.6); }
+.antwort.richtig { border-color: var(--gruen-ok); background: rgba(74, 222, 128, 0.1); color: var(--text); }
+.hinweis, .lob {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border-left: 4px solid;
+}
+.hinweis { border-color: var(--rot-fehler); background: rgba(248, 113, 113, 0.1); }
+.lob { border-color: var(--gruen-ok); background: rgba(74, 222, 128, 0.1); font-weight: 600; }
+
+/* ---------- Abschluss ---------- */
+.abschluss-seite {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+.abschluss {
+  max-width: 720px;
+  text-align: center;
+  background: var(--flaeche);
+  border: 2px solid var(--linie);
+  border-radius: 16px;
+  padding: 36px 44px;
+}
+.abschluss-symbol {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--cyan);
+  background: #0E3A47;
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.6);
+}
+.abschluss-lektion { color: var(--text-leise); font-family: var(--schrift-titel); font-size: 20px; }
+.abschluss-wertung { font-family: var(--schrift-titel); font-size: 26px; font-weight: 700; color: var(--cyan); margin-bottom: 2px; }
+.abschluss-notiz { color: var(--text-gedimmt); font-size: 16px; }
+.mitnehmen {
+  text-align: left;
+  margin: 22px 0 26px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--violett);
+  background: var(--flaeche-hell);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.mitnehmen h2 { font-size: 22px; color: var(--violett); margin-bottom: 6px; }
+.mitnehmen p { margin: 0; font-size: 19px; }

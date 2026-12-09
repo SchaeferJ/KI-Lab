@@ -1,4 +1,4 @@
-/* KI-Labor – App: Lernpfad (Startseite) und Navigation. */
+/* KI-Labor – App: Lernpfad (Startseite), Lektionsrahmen und Abschluss. */
 (function (K) {
   'use strict';
 
@@ -22,9 +22,6 @@
   const VERSATZ = [0, 46, 14, 58]; // Zickzack der Knoten innerhalb eines Kapitels (px)
 
   K.erledigt = K.erledigt || new Set();
-
-  /** Platzhalter; der Lektionsrahmen ersetzt diese Funktion. */
-  K.starteLektion = K.starteLektion || function (id) { console.info('Lektion starten:', id); };
 
   /** Kleiner DOM-Helfer: el('div', {class: 'x'}, kind1, 'text', …) */
   K.el = function (tag, attrs, ...kinder) {
@@ -102,6 +99,7 @@
   /** Zeigt die Startseite mit Begrüßung und Lernpfad. */
   K.zeigeLernpfad = function () {
     const el = K.el;
+    beendeLauf();
     const app = document.getElementById('app');
     app.innerHTML = '';
     const netz = el('div', { class: 'netz' },
@@ -115,6 +113,155 @@
       netz));
     requestAnimationFrame(() => zeichneLinien(netz));
   };
+
+  /* ---------- Lektionsrahmen ---------- */
+
+  const SEEDS = { l1: 101, l2: 202, l3: 303, l4: 404 };
+  const WECHSEL_MS = 300; // Sperrzeit für „Weiter“ während eines Schrittwechsels
+  const lektionen = {};
+  let laufend = null; // aktueller Lektionslauf oder null
+
+  /** def = { id, titel, mitnehmen, schritte: [{ titel, rolle?, sperrt?, aufgabe?, zeige(bereich, ctx) → cleanup? }] } */
+  K.registriereLektion = function (def) { lektionen[def.id] = def; };
+
+  K.starteLektion = function (id) {
+    const def = lektionen[id];
+    if (!def) { console.warn('Unbekannte Lektion:', id); return; }
+    beendeLauf();
+    laufend = {
+      def, index: -1, cleanup: null, token: null,
+      gesperrt: false, wechselt: false, wechselTimer: 0,
+      zustand: {}, rng: K.zufall(SEEDS[id] ?? 1), wertungen: new Map()
+    };
+    baueRahmen(laufend);
+    window.scrollTo(0, 0);
+    zeigeSchritt(0);
+  };
+
+  function baueRahmen(lauf) {
+    const el = K.el;
+    lauf.anzeige = el('span', { id: 'schritt-anzeige', class: 'schritt-anzeige' });
+    lauf.balken = el('div', { id: 'fortschritt', class: 'fortschritt-balken' });
+    lauf.banner = el('div', { id: 'rolle-banner', class: 'rolle-banner', hidden: true },
+      el('span', { class: 'rolle-symbol', 'aria-hidden': 'true' }), 'Du bist jetzt die KI');
+    lauf.titelEl = el('h2', { class: 'schritt-titel' });
+    lauf.bereich = el('div', { class: 'schritt-bereich' });
+    lauf.schrittEl = el('main', { class: 'schritt' }, el('div', { class: 'schritt-innen' }, lauf.titelEl, lauf.bereich));
+    lauf.weiterKnopf = el('button', { id: 'weiter', type: 'button', class: 'knopf-haupt', text: 'Weiter', onclick: weiterGeklickt });
+    const app = document.getElementById('app');
+    app.innerHTML = '';
+    app.append(el('div', { class: 'lektion', 'data-lektion': lauf.def.id },
+      el('header', { class: 'lektion-kopf' },
+        el('div', { class: 'lektion-name', text: lauf.def.titel }),
+        lauf.anzeige,
+        el('div', { class: 'fortschritt' }, lauf.balken),
+        el('button', { id: 'schliessen', type: 'button', class: 'schliessen', text: '✕',
+          title: 'Lektion abbrechen (zurück zum Lernpfad)', 'aria-label': 'Lektion abbrechen', onclick: abbrechen })),
+      lauf.banner,
+      lauf.schrittEl,
+      el('footer', { class: 'lektion-fuss' }, lauf.weiterKnopf)));
+  }
+
+  function knopfStatus(lauf) {
+    lauf.weiterKnopf.disabled = lauf.gesperrt || lauf.wechselt;
+  }
+
+  function zeigeSchritt(i) {
+    const lauf = laufend;
+    raeumeSchrittAuf(lauf);
+    const schritte = lauf.def.schritte, s = schritte[i], n = schritte.length;
+    lauf.index = i;
+    lauf.anzeige.textContent = `Schritt ${i + 1} / ${n}`;
+    lauf.balken.style.width = Math.round(((i + 1) / n) * 1000) / 10 + '%';
+    lauf.banner.hidden = !s.rolle;
+    lauf.titelEl.textContent = s.titel;
+    lauf.bereich.innerHTML = '';
+    lauf.weiterKnopf.textContent = i === n - 1 ? 'Abschließen' : 'Weiter';
+    lauf.gesperrt = !!s.sperrt;
+
+    // Schrittwechsel: kurz sperren (Doppelklicks ignorieren) und einblenden
+    lauf.wechselt = true;
+    clearTimeout(lauf.wechselTimer);
+    lauf.wechselTimer = setTimeout(() => {
+      if (laufend !== lauf) return;
+      lauf.wechselt = false;
+      knopfStatus(lauf);
+    }, WECHSEL_MS);
+    knopfStatus(lauf);
+    lauf.schrittEl.scrollTop = 0;
+    lauf.schrittEl.classList.remove('einblenden');
+    void lauf.schrittEl.offsetWidth; // Animation neu starten
+    lauf.schrittEl.classList.add('einblenden');
+
+    const token = {};
+    lauf.token = token;
+    const aktiv = () => laufend === lauf && lauf.token === token;
+    const ctx = {
+      zustand: lauf.zustand,
+      rng: lauf.rng,
+      weiter: {
+        freigeben() { if (aktiv()) { lauf.gesperrt = false; knopfStatus(lauf); } },
+        sperren() { if (aktiv()) { lauf.gesperrt = true; knopfStatus(lauf); } }
+      },
+      wertung(ersterVersuch) {
+        if (aktiv() && s.aufgabe && !lauf.wertungen.has(i)) lauf.wertungen.set(i, !!ersterVersuch);
+      }
+    };
+    const r = s.zeige(lauf.bereich, ctx);
+    lauf.cleanup = typeof r === 'function' ? r : null;
+  }
+
+  function weiterGeklickt() {
+    const lauf = laufend;
+    if (!lauf || lauf.wechselt || lauf.gesperrt) return;
+    if (lauf.index + 1 < lauf.def.schritte.length) zeigeSchritt(lauf.index + 1);
+    else zeigeAbschluss();
+  }
+
+  function raeumeSchrittAuf(lauf) {
+    lauf.token = null;
+    const aufraeumen = lauf.cleanup;
+    lauf.cleanup = null;
+    if (aufraeumen) aufraeumen();
+  }
+
+  /** Beendet den laufenden Lektionslauf (Timer, Animationen, Zustand), ohne etwas anzuzeigen. */
+  function beendeLauf() {
+    const lauf = laufend;
+    if (!lauf) return;
+    laufend = null;
+    clearTimeout(lauf.wechselTimer);
+    raeumeSchrittAuf(lauf);
+  }
+
+  function abbrechen() {
+    K.zeigeLernpfad(); // beendet den Lauf
+    window.scrollTo(0, 0);
+  }
+
+  function zeigeAbschluss() {
+    const lauf = laufend;
+    beendeLauf();
+    const el = K.el, def = lauf.def;
+    const y = def.schritte.filter((s) => s.aufgabe).length;
+    const x = [...lauf.wertungen.values()].filter(Boolean).length;
+    K.erledigt.add(def.id);
+    const app = document.getElementById('app');
+    app.innerHTML = '';
+    app.append(el('main', { class: 'abschluss-seite' },
+      el('section', { id: 'abschluss', class: 'abschluss einblenden' },
+        el('div', { class: 'abschluss-symbol', 'aria-hidden': 'true', text: '✓' }),
+        el('h1', { text: 'Lektion abgeschlossen' }),
+        el('p', { class: 'abschluss-lektion', text: def.titel }),
+        y > 0 && el('p', { class: 'abschluss-wertung', text: `${x} von ${y} Aufgaben gelöst` }),
+        y > 0 && el('p', { class: 'abschluss-notiz', text: 'Gezählt wird, was beim ersten Versuch richtig war.' }),
+        el('div', { class: 'mitnehmen' },
+          el('h2', { text: 'Zum Mitnehmen' }),
+          el('p', { text: def.mitnehmen })),
+        el('button', { id: 'zurueck-lernpfad', type: 'button', class: 'knopf-haupt', text: 'Zurück zum Lernpfad',
+          onclick: () => { K.zeigeLernpfad(); window.scrollTo(0, 0); } }))));
+    window.scrollTo(0, 0);
+  }
 
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     window.addEventListener('resize', () => {
