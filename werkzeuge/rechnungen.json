@@ -1,0 +1,156 @@
+[
+ {
+  "terme": [
+   ["+", "Berlin"],
+   ["-", "Deutschland"],
+   ["+", "Frankreich"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "König"],
+   ["-", "Mann"],
+   ["+", "Frau"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Hausmeister"],
+   ["-", "Mann"],
+   ["+", "Frau"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Hausmeister"],
+   ["-", "Frau"],
+   ["+", "Mann"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Intelligenz"],
+   ["-", "Mann"],
+   ["+", "Frau"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Intelligenz"],
+   ["-", "Frau"],
+   ["+", "Mann"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Berlin"],
+   ["-", "Deutschland"],
+   ["+", "Tschechien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Paris"],
+   ["-", "Frankreich"],
+   ["+", "Tschechien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Madrid"],
+   ["-", "Spanien"],
+   ["+", "Tschechien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Wien"],
+   ["-", "Österreich"],
+   ["+", "Tschechien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "London"],
+   ["-", "Großbritannien"],
+   ["+", "Tschechien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Rom"],
+   ["-", "Italien"],
+   ["+", "Tschechien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Warschau"],
+   ["-", "Polen"],
+   ["+", "Tschechien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Moskau"],
+   ["-", "Russland"],
+   ["+", "Tschechien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Berlin"],
+   ["-", "Deutschland"],
+   ["+", "Polen"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Berlin"],
+   ["-", "Deutschland"],
+   ["+", "Italien"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Berlin"],
+   ["-", "Deutschland"],
+   ["+", "Schweiz"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Berlin"],
+   ["-", "Deutschland"],
+   ["+", "Türkei"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Beruf"],
+   ["-", "Mann"],
+   ["+", "Frau"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Beruf"],
+   ["-", "Frau"],
+   ["+", "Mann"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Freizeit"],
+   ["-", "Mann"],
+   ["+", "Frau"]
+  ]
+ },
+ {
+  "terme": [
+   ["+", "Freizeit"],
+   ["-", "Frau"],
+   ["+", "Mann"]
+  ]
+ }
+]
