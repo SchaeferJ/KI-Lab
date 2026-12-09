@@ -105,4 +105,25 @@ for (const name of BROWSER) {
       assert.deepEqual(fehler, []);
     });
   });
+
+  test(`Lektionsrahmen: langsamer Doppelklick (400 ms) auf „Weiter“ → genau ein Schritt (${name})`, async () => {
+    await mitBrowser(name, async (page, fehler) => {
+      await page.addScriptTag({ path: FIXTURE });
+      await starte(page);
+      await page.waitForTimeout(400);
+      const box = await page.locator('#weiter').boundingBox();
+      const x = box.x + box.width / 2, y = box.y + box.height / 2;
+      // Windows wertet zwei Klicks bis 500 ms Abstand als Doppelklick: der zweite Klick hat detail = 2.
+      await page.mouse.click(x, y);
+      await page.waitForTimeout(400);
+      await page.mouse.down({ clickCount: 2 }); // genau ein Klick mit detail = 2
+      await page.mouse.up({ clickCount: 2 });
+      await page.waitForTimeout(400);
+      assert.equal(await anzeige(page), 'Schritt 2 / 5');
+      // Ein bewusster zweiter Einzelklick geht weiterhin.
+      await page.mouse.click(x, y);
+      assert.equal(await anzeige(page), 'Schritt 3 / 5');
+      assert.deepEqual(fehler, []);
+    });
+  });
 }

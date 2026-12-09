@@ -211,9 +211,11 @@
     lauf.cleanup = typeof r === 'function' ? r : null;
   }
 
-  function weiterGeklickt() {
+  function weiterGeklickt(e) {
     const lauf = laufend;
     if (!lauf || lauf.wechselt || lauf.gesperrt) return;
+    // Zweiter Klick eines Doppelklicks (der Browser zählt nach der Doppelklickzeit des Systems): ignorieren.
+    if (e && e.detail > 1) return;
     if (lauf.index + 1 < lauf.def.schritte.length) zeigeSchritt(lauf.index + 1);
     else zeigeAbschluss();
   }
