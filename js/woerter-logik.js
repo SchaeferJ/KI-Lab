@@ -22,6 +22,7 @@
     const roh = dekodiere(daten.vektoren);
     const vek = new Float32Array(anzahl * dim);
     const index = new Map();
+    const klein = new Map(); // kleingeschriebenes Wort → häufigste Schreibweise (Rückfall in finde)
     for (let i = 0; i < anzahl; i++) {
       const off = i * dim;
       let n = 0;
@@ -29,8 +30,10 @@
       n = Math.sqrt(n) || 1;
       for (let d = 0; d < dim; d++) vek[off + d] = roh[off + d] / n;
       if (!index.has(woerter[i])) index.set(woerter[i], i);
+      const kl = woerter[i].toLowerCase();
+      if (!klein.has(kl)) klein.set(kl, i);
     }
-    return { anzahl, dim, woerter, anzeige, vek, index };
+    return { anzahl, dim, woerter, anzeige, vek, index, klein };
   }
 
   let ladend = null;
@@ -64,6 +67,13 @@
     for (const k of [roh, t, gross(t), t.toLowerCase(), gross(t.toLowerCase())]) {
       const i = modell.index.get(k);
       if (i !== undefined && (bester < 0 || i < bester)) bester = i;
+    }
+    if (bester < 0 && modell.klein) {
+      // Rückfall für klein Getipptes wie „usa“, „new york“, „e-mail“: häufigste Schreibweise ohne Rücksicht auf Groß/klein.
+      for (const k of [roh.toLowerCase(), t.toLowerCase()]) {
+        const i = modell.klein.get(k);
+        if (i !== undefined && (bester < 0 || i < bester)) bester = i;
+      }
     }
     return bester;
   }
