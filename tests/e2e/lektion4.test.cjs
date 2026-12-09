@@ -28,6 +28,12 @@ for (const name of BROWSER) {
             gesehen.koenigin = await erstesErgebnis(page, r.nth(1));
           }
           if (nr === 4 && phase === 'ende') gesehen.aha = await erstesErgebnis(page);
+          if (nr === 6 && phase === 'start') {
+            // Fall von 2018 sachlich richtig: bekannt geworden 2018, ein aufgegebenes KI-Werkzeug, kein Wortmodell
+            const t = await text(page.locator('.schritt'));
+            assert.match(t, /2018 wurde bekannt/);
+            assert.doesNotMatch(t, /stellte 2018|so ein Modell/);
+          }
           if (nr === 5 && phase === 'ende') {
             gesehen.frau = await text(page.locator('#vergleich-frau'));
             gesehen.mann = await text(page.locator('#vergleich-mann'));

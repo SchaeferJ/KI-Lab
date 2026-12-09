@@ -186,11 +186,14 @@ Von Jochen vorgegeben: Bias am bekannten Beispiel der Geschlechterstereotype in 
 4 Gegenprobe       „Intelligenz“ einmal in Richtung Frau, einmal in Richtung
                    Mann, Ergebnislisten nebeneinander: kein Zufall
 5 Einordnen        Woher: Die KI spiegelt, wie Menschen in Wikipedia und
-                   Nachrichten schreiben. Warum es zählt: Wird so ein Modell
-                   für Entscheidungen genutzt, wiederholt es die Muster.
-                   Beispiel: Ein großer Onlinehändler stellte 2018 einen
-                   Bewerbungsfilter ein, der gelernt hatte, Lebensläufe mit
-                   Hinweisen auf Frauen abzuwerten. Heutige Sprachmodelle
+                   Nachrichten schreiben. Warum es zählt: Wird eine KI mit
+                   solchen Mustern für Entscheidungen genutzt, wiederholt sie
+                   die Muster. Beispiel: 2018 wurde bekannt, dass ein großer
+                   Onlinehändler einen KI-Bewerbungsfilter aufgegeben hatte,
+                   der aus alten, meist männlichen Bewerbungen gelernt hatte,
+                   Lebensläufe mit Hinweisen auf Frauen abzuwerten. (Korrigiert
+                   nach Review: kein Wortmodell, 2018 nur bekannt geworden.)
+                   Heutige Sprachmodelle
                    haben nachweislich ähnliche Probleme.
 6 Aufgaben         Situationen: Wo droht Bias, und wie prüft man das?
                    (z. B. Gegenprobe statt Einzeltreffer)

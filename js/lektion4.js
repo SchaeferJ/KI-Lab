@@ -247,7 +247,7 @@
         el('div', { class: 'begriff' }, el('h3', { text: 'Woher kommt das?' }),
           el('p', { text: 'Dieses Modell hat 2015 aus der deutschen Wikipedia und aus Nachrichtentexten gelernt. Es spiegelt, wie Menschen schreiben – mit den Rollenbildern darin. Niemand hat ihm Vorurteile einprogrammiert.' })),
         el('div', { class: 'begriff' }, el('h3', { text: 'Warum zählt das?' }),
-          el('p', { text: 'Wird so ein Modell für Entscheidungen genutzt, wiederholt es die Muster. Ein großer Onlinehändler stellte 2018 einen Bewerbungsfilter ein, der gelernt hatte, Lebensläufe mit Hinweisen auf Frauen abzuwerten.' })),
+          el('p', { text: 'Wird eine KI mit solchen Mustern für Entscheidungen genutzt, wiederholt sie die Muster. 2018 wurde bekannt: Ein großer Onlinehändler hatte einen KI-Bewerbungsfilter aufgegeben. Er hatte aus alten, meist männlichen Bewerbungen gelernt, Lebensläufe mit Hinweisen auf Frauen abzuwerten.' })),
         el('div', { class: 'begriff' }, el('h3', { text: 'Und heute?' }),
           el('p', { text: 'Heutige Sprachmodelle sind viel größer und besser – haben aber nachweislich ähnliche Probleme.' }))),
       el('p', { class: 'ki-notiz', text: 'Fair bleiben: Bei vielen Wörtern – etwa Karriere, Technik oder Gehalt – zeigte dieses Modell keinen nennenswerten Unterschied. Bias steckt nicht überall. Aber man muss gezielt danach suchen.' }));
