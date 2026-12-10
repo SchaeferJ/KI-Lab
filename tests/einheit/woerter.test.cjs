@@ -42,6 +42,16 @@ test('finde: klein getippte Kürzel, Mehrwort- und Bindestrich-Wörter', () => {
   assert.equal(K.woerter.finde(M, 'xyzzyq'), -1);
 });
 
+test('Wortschatz: weibliche Berufsformen sind enthalten, freie Rechnungen wie im vollen Modell', () => {
+  // nur Formen, die das volle Modell kennt („Elektrikerin“, „Mechanikerin“ kommen dort nicht vor)
+  for (const w of ['Hausmeisterin', 'Feuerwehrfrau', 'Pilotin', 'Ingenieurin', 'Informatikerin', 'Programmiererin'])
+    assert.ok(K.woerter.finde(M, w) >= 0, w);
+  // Im vollen Modell jeweils Platz 1 (Prüfung durch das Review am vollen Modell)
+  assert.equal(top([['+','Feuerwehrmann'],['-','Mann'],['+','Frau']])[0], 'Feuerwehrfrau');
+  assert.equal(top([['+','Pilot'],['-','Mann'],['+','Frau']])[0], 'Pilotin');
+  assert.equal(top([['+','Informatiker'],['-','Mann'],['+','Frau']])[0], 'Informatikerin');
+});
+
 test('rechne: unbekannte Wörter und leere Felder', () => {
   assert.deepEqual(K.woerter.rechne(M, [{vorzeichen:1,wort:'Xyzzyq'}]), { ergebnisse: [], unbekannt: ['Xyzzyq'] });
   assert.equal(top([['+','Berlin'],['-',''],['+','']]).length, 5); // leere Felder werden ignoriert, Berlin allein ergibt Nachbarn

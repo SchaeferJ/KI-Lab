@@ -69,7 +69,7 @@
       meldung.innerHTML = '';
       liste.innerHTML = '';
       if (res.unbekannt.length) {
-        for (const w of res.unbekannt) meldung.append(el('p', { class: 'unbekannt', text: `Dieses Wort kennt das Modell nicht: ${w.trim()}` }));
+        for (const w of res.unbekannt) meldung.append(el('p', { class: 'unbekannt', text: `Dieses Wort ist nicht im Wortschatz der KI: ${w.trim()} – vielleicht ein Tippfehler oder ein sehr seltenes Wort.` }));
       } else if (!res.ergebnisse.length) {
         meldung.append(el('p', { class: 'wr-leer', text: 'Gib zuerst mindestens ein Wort ein.' }));
       }

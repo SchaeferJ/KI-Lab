@@ -1,7 +1,8 @@
 'use strict';
 /* Erzeugt daten/woerter.js: einen Auszug aus den German Word Embeddings (word2vec-Binärformat).
    Aufruf: node werkzeuge/auszug-erzeugen.cjs [--anzahl 50000]
-   Wortschatz = die häufigsten Wörter ∪ Eingabewörter der Rechnungen ∪ Top-10 jeder Rechnung im vollen Modell.
+   Wortschatz = die häufigsten Wörter ∪ Eingabewörter der Rechnungen ∪ Top-10 jeder Rechnung im vollen Modell
+   ∪ weibliche/männliche Gegenformen dieser Wörter, sofern im vollen Modell (gegenformen).
    Vektoren: normalisiert, dann als Int8 (round(v · 127 / max|v|)), Base64.
    Selbstprüfung: Top-5 jeder Rechnung im quantisierten Auszug = Top-5 im vollen Modell. */
 const fs = require('fs');
@@ -63,6 +64,33 @@ function finde(index, eingabe) {
     if (i !== undefined && (bester < 0 || i < bester)) bester = i;
   }
   return bester;
+}
+
+/**
+ * Weibliche bzw. männliche Gegenformen eines großgeschriebenen Wortes in Modellschreibweise (ä = ae usw.):
+ * Pilot → Pilotin, Pilotinnen; Arzt → Aerztin; Kollege → Kollegin; Feuerwehrmann → Feuerwehrfrau; und zurück.
+ * Liefert nur Kandidaten – ob es sie gibt, entscheidet das volle Modell.
+ */
+function gegenformen(w) {
+  if (!/^[A-ZÄÖÜ]/.test(w)) return [];
+  const aus = new Set();
+  if (w.endsWith('maenner')) aus.add(w.slice(0, -7) + 'frauen');
+  else if (w.endsWith('mann')) aus.add(w.slice(0, -4) + 'frau');
+  if (w.endsWith('frauen')) aus.add(w.slice(0, -6) + 'maenner');
+  else if (w.endsWith('frau')) aus.add(w.slice(0, -4) + 'mann');
+  if (/.innen$/.test(w) || /..in$/.test(w)) {
+    const stamm = w.slice(0, w.endsWith('innen') ? -5 : -2);
+    aus.add(stamm); aus.add(stamm + 'e');
+  } else {
+    const stamm = w.endsWith('e') ? w.slice(0, -1) : w;
+    const varianten = [stamm];
+    // Umlaut in Modellschreibweise: „e“ hinter a/o/u einfügen (Arzt → Aerzt, Bauer → Baeuer)
+    for (let i = 0; i < stamm.length; i++)
+      if (/[aouAOU]/.test(stamm[i]) && stamm[i + 1] !== 'e') varianten.push(stamm.slice(0, i + 1) + 'e' + stamm.slice(i + 1));
+    for (const v of varianten) { aus.add(v + 'in'); aus.add(v + 'innen'); }
+  }
+  aus.delete(w);
+  return [...aus];
 }
 
 /** Summe der (normalisierten) Vektoren mit Vorzeichen. holeVektor(i) liefert einen normalisierten Vektor. */
@@ -136,6 +164,17 @@ function main() {
     return { terme, top: top.map((t) => ({ wort: m.woerter[t.i], wert: t.wert })) };
   });
 
+  // 1b) Gegenformen (v. a. Berufe: Pilot ↔ Pilotin) aus dem vollen Modell ergänzen. Sonst fehlen seltenere weibliche
+  //     Formen, und freie Rechnungen im Spielfeld zeigen einen Bias, den das volle Modell nicht hat.
+  let ergaenzt = 0;
+  for (const i of [...wahl]) {
+    for (const g of gegenformen(m.woerter[i])) {
+      const j = m.index.get(g);
+      if (j !== undefined && !wahl.has(j)) { wahl.add(j); ergaenzt++; }
+    }
+  }
+  console.log(`Gegenformen ergänzt: ${ergaenzt}`);
+
   // 2) Auszug in Häufigkeitsreihenfolge, quantisieren
   const liste = [...wahl].sort((a, b) => a - b);
   const n = liste.length;
@@ -192,4 +231,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { kandidaten, finde };
+module.exports = { kandidaten, finde, gegenformen };

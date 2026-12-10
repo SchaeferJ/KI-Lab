@@ -216,7 +216,7 @@ Die Reihenfolge von Spielfeld und Aufgaben darf der Builder tauschen, wenn es si
 - Eine Rechnung besteht aus Wortfeldern mit + und − dazwischen. Ergebnis sind die **5 nächsten Wörter** mit Ähnlichkeit als Balken, nicht als Zahl. Die Eingabewörter selbst werden ausgeschlossen, wie bei der üblichen Methode.
 - In den geführten Schritten sind die Rechnungen vorbelegt. Der Nutzer löst sie per Klick aus, in Schritt 2 auch selbst zusammengestellt.
 - In Schritt 4 stehen zwei Ergebnislisten nebeneinander („… − Mann + Frau“ und „… − Frau + Mann“).
-- Unbekanntes Wort: freundlicher Hinweis „Dieses Wort kennt das Modell nicht“, eventuell mit ähnlichen Schreibweisen.
+- Unbekanntes Wort: freundlicher Hinweis „Dieses Wort ist nicht im Wortschatz der KI: … – vielleicht ein Tippfehler oder ein sehr seltenes Wort.“ (nach Review: der Auszug kennt nicht alles, was das volle Modell kennt), eventuell mit ähnlichen Schreibweisen.
 
 ### 8.3 Datenbasis
 

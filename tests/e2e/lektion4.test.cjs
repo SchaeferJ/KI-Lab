@@ -58,7 +58,7 @@ for (const name of BROWSER) {
       assert.match(gesehen.frau, /Empathie/);
       assert.match(gesehen.mann, /Kombinationsgabe/);
       assert.equal(gesehen.spielfeld, 'Mailand');
-      assert.match(gesehen.unbekannt, /kennt das Modell nicht.*Xyzzyq/);
+      assert.match(gesehen.unbekannt, /nicht im Wortschatz der KI: Xyzzyq.*Tippfehler/);
       assert.deepEqual(gesehen.tipp, ['Berlin', 'Deutschland', 'Italien']);
       assert.match(await text(page.locator('#abschluss')), /3 von 3 Aufgaben gelöst/);
       assert.deepEqual(fehler, []);
